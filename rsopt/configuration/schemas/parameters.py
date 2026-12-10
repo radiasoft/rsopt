@@ -80,13 +80,13 @@ class RepeatedNumericParameter(Parameter):
 
 
 class CategoryParameter(Parameter):
-    values: List[Union[int, float, str]]
+    values: List[Union[int, float, str, bool]]
 
     @pydantic.computed_field(return_type=int)
     def samples(self):
         return len(self.values)
 
-    @pydantic.computed_field(return_type=Union[int, float, str])
+    @pydantic.computed_field(return_type=Union[int, float, str, bool])
     def start(self):
         return self.values[0]
 
