@@ -71,6 +71,12 @@ Global Options
     - `devices` [list]: GPU device indices that jobs may use on each node, e.g. :code:`[2, 3]`. GPUs are divided
       among workers as if only these devices exist, then each worker's share is mapped onto these indices. The same
       indices are used on every node. If not set, all detected GPUs are used.
+- `manager_poll_interval` [float]:
+  Defaults to 0.01. Shortest time in seconds the libEnsemble manager sleeps between checks for messages from workers.
+  libEnsemble's own sleep is 0.0001 s, which keeps the manager process at about a third of a CPU core for the whole
+  run, even while every worker is waiting on a long simulation. A message from a worker can wait up to this long
+  before the manager handles it, which only matters when each evaluation takes a few milliseconds or less. Set to 0 to
+  keep libEnsemble's default.
 - `seed` *[int or None or str]*: Sets the seed to initialize the pseudo-random number generator used by the sampler.
   Behavior depends on the setting:
     * :code:`''`: **default** If an empty string is given, or seed is not explicitly included then a fixed seed is set.
