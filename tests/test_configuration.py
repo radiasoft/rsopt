@@ -183,6 +183,29 @@ def test_missing_required_options(option):
     assert missing == set(MINIMAL_OPTIONS[option.name])
 
 
+@pytest.mark.parametrize('option', SUPPORTED_OPTIONS, ids=lambda o: o.name)
+def test_manager_poll_interval_default(option):
+    options = option.model.model_validate({'software': option.name, **MINIMAL_OPTIONS[option.name]})
+
+    assert options.manager_poll_interval == 0.01
+
+
+@pytest.mark.parametrize('interval', [0., 0.5])
+def test_manager_poll_interval_set(interval):
+    config = _config()
+    config['options']['manager_poll_interval'] = interval
+
+    assert parse.parse_sample_configuration(config).options.manager_poll_interval == interval
+
+
+def test_manager_poll_interval_negative_rejected():
+    config = _config()
+    config['options']['manager_poll_interval'] = -0.01
+
+    with pytest.raises(pydantic.ValidationError, match='manager_poll_interval'):
+        parse.parse_sample_configuration(config)
+
+
 def test_software_options_validated_against_method():
     with pytest.raises(pydantic.ValidationError):
         SUPPORTED_OPTIONS.nlopt.model.model_validate(

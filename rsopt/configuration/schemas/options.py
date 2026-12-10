@@ -70,6 +70,11 @@ class Options(pydantic.BaseModel, abc.ABC, extra='forbid'):
     # TODO: This could end up being its own model
     executor_options: dict = pydantic.Field(default_factory=dict)
     gpu_options: GpuOptions = pydantic.Field(default_factory=GpuOptions)
+    manager_poll_interval: pydantic.NonNegativeFloat = pydantic.Field(
+        default=0.01,
+        description="Shortest time in seconds the libEnsemble manager sleeps between checks for worker messages. "
+                    "0 keeps libEnsemble's own 0.0001 s, which keeps the manager process busy for the whole run.",
+    )
     use_zero_resources: bool = pydantic.Field(default=True, frozen=True, exclude=True)
 
     # Outputs from method.sim_specs.dynamic_outputs sized for this instance. Set by initialize_dynamic_outputs.

@@ -16,6 +16,9 @@ options: &options
   gpu_options:
     typing:
       - dict
+  manager_poll_interval:
+    typing:
+      - float
   software:
     typing:
       - str

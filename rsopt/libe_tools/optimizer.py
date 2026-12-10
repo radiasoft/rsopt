@@ -9,6 +9,7 @@ from libensemble.alloc_funcs.persistent_aposmm_alloc import persistent_aposmm_al
 from libensemble.tools import add_unique_random_streams
 from rsopt.libe_tools import tools
 from rsopt.libe_tools.interface import get_local_optimizer_method
+from rsopt.libe_tools.manager_poll import manager_poll_interval
 from rsopt.simulation import SimulationFunction
 from ruamel.yaml import YAML
 from rsopt import EXECUTOR_SCHEMA, OPTIMIZER_SCHEMA
@@ -88,15 +89,16 @@ class libEnsembleOptimizer:
         self.clean_working_directory = clean_work_dir
         self._configure_libE()
 
-        H, persis_info, flag = libE(
-            self.sim_specs,
-            self.gen_specs,
-            self.exit_criteria,
-            self.persis_info,
-            self.alloc_specs,
-            self.libE_specs,
-            H0=self.H0,
-        )
+        with manager_poll_interval(self._config.options.manager_poll_interval):
+            H, persis_info, flag = libE(
+                self.sim_specs,
+                self.gen_specs,
+                self.exit_criteria,
+                self.persis_info,
+                self.alloc_specs,
+                self.libE_specs,
+                H0=self.H0,
+            )
 
         return H, persis_info, flag
 
