@@ -71,6 +71,6 @@ target/
 libE_stats.txt
 ensemble.log
 H_*.npy
-libe_*.npy
+libE_*.npy
 H_*.pickle
-libe_*.pickle
+libE_*.pickle
